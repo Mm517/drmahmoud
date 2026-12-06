@@ -220,3 +220,13 @@ begin
   update profiles set avatar_url = p_path where id = auth.uid();
 end $$;
 revoke all on function public.set_avatar(text) from public; grant execute on function public.set_avatar(text) to authenticated;
+
+-- ===== Migration v3: صورة اختيارية للدرس (لو فاضية بتظهر أيقونة) =====
+alter table public.lessons add column if not exists image_url text;
+insert into storage.buckets (id, name, public) values ('lesson-images', 'lesson-images', true) on conflict (id) do nothing;
+drop policy if exists "lesson images public read" on storage.objects;
+drop policy if exists "lesson images admin insert" on storage.objects;
+drop policy if exists "lesson images admin delete" on storage.objects;
+create policy "lesson images public read" on storage.objects for select using (bucket_id = 'lesson-images');
+create policy "lesson images admin insert" on storage.objects for insert to authenticated with check (bucket_id = 'lesson-images' and public.is_admin());
+create policy "lesson images admin delete" on storage.objects for delete to authenticated using (bucket_id = 'lesson-images' and public.is_admin());
