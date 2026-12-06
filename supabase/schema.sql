@@ -1,4 +1,4 @@
-create table profiles(id uuid primary key references auth.users on delete cascade, full_name text, is_admin boolean not null default false);
+create table profiles(id uuid primary key references auth.users on delete cascade, full_name text, grade text, is_admin boolean not null default false);
 create table courses(id bigint generated always as identity primary key, slug text unique not null, title text not null, subject text default 'أحياء', grade text, description text, price int not null default 0, published boolean default true);
 create table lessons(id bigint generated always as identity (start with 23323) primary key, course_id bigint not null references courses on delete cascade, title text not null, is_free boolean default false, position int default 0);
 create table lesson_media(lesson_id bigint primary key references lessons on delete cascade, video_url text, notes_html text);
@@ -11,7 +11,7 @@ create function has_access(l bigint) returns boolean language sql security defin
  select auth.uid() is not null and exists(select 1 from lessons x join courses c on c.id=x.course_id where x.id=l and (x.is_free or c.price=0 or is_admin()
   or exists(select 1 from enrollments e where e.course_id=c.id and e.user_id=auth.uid()))) $$;
 create function handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$
- begin insert into profiles(id,full_name) values(new.id,new.raw_user_meta_data->>'full_name') on conflict do nothing; return new; end $$;
+ begin insert into profiles(id,full_name,grade) values(new.id,new.raw_user_meta_data->>'full_name',new.raw_user_meta_data->>'grade') on conflict do nothing; return new; end $$;
 create trigger on_signup after insert on auth.users for each row execute function handle_new_user();
 create function redeem_code(p_code text) returns bigint language plpgsql security definer set search_path=public as $$
  declare c codes; begin
@@ -47,5 +47,9 @@ create policy "admin reads receipts" on storage.objects for select using (bucket
 
 -- بعد ما تسجل دخول لأول مرة، خلّي نفسك أدمن:
 -- update profiles set is_admin=true where id=(select id from auth.users where email='YOUR-EMAIL');
--- كورس تجريبي بنفس رابطك:
-insert into courses(slug,title,subject,grade,description,price) values('cource-tanya-eidady','كورس تانية إعدادي','أحياء','تانية إعدادي','شرح الأحياء والعلوم بالتفصيل',200);
+-- كورسات الصف الثالث الإعدادي الأربعة (الـ slug لازم يفضل زي ما هو عشان الصفحة الرئيسية تربط الصور):
+insert into courses(slug,title,subject,grade,description,price) values
+('electricity-prep3','الكهربية','علوم','تالتة إعدادي','الكهربية في الفيزياء',200),
+('chemistry-prep3','الكيمياء','علوم','تالتة إعدادي','الوحدة الأولى',200),
+('reproduction-prep3','التكاثر','أحياء','تالتة إعدادي','الوحدة الثالثة',200),
+('geology-prep3','الجيولوجيا','علوم','تالتة إعدادي','الوحدة الرابعة',200);
