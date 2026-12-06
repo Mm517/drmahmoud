@@ -1,0 +1,32 @@
+/* التقييمات والأسئلة الشائعة */
+.rev-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.rev-card{flex:0 0 min(86%,340px);scroll-snap-align:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.2rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.6rem}
+.rev-head{display:flex;gap:.7rem;align-items:center}
+.avatar{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--brand);font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:1.2rem}
+.rev-name{font-weight:600;color:var(--ink-strong);line-height:1.4}
+.rev-time{font-size:.85rem;color:var(--muted)}
+.stars{display:inline-flex;gap:2px}
+.stars svg{width:18px;height:18px;fill:var(--star-off)}
+.stars svg.on{fill:var(--star)}
+.rev-text{color:var(--ink);font-size:1rem}
+@media (min-width:900px){
+  .rev-track{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+  .rev-card{flex:none}
+}
+.rev-form{margin-top:2rem;max-width:560px;display:grid;gap:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.3rem}
+.rev-form h3{font-size:1.2rem}
+.star-input{display:flex;gap:.2rem;border:0;padding:0;direction:rtl}
+.star-input legend{font-weight:600;margin-bottom:.2rem;color:var(--ink)}
+.star-input label{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.star-input svg{width:30px;height:30px;fill:var(--star-off);transition:fill .15s}
+.star-input label.on svg{fill:var(--star)}
+.star-input input:focus-visible+label{outline:3px solid var(--sky);border-radius:10px}
+/* أكورديون */
+.faq{max-width:760px;display:grid;gap:.7rem}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq-q{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:56px;padding:.7rem 1.1rem;cursor:pointer;font-weight:600;color:var(--ink-strong);font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.6}
+.faq-q:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
+.faq-q svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--brand);stroke-width:2.4;stroke-linecap:round;transition:transform .25s}
+.faq-q[aria-expanded="true"] svg{transform:rotate(45deg)}
+.faq-a{padding:0 1.1rem 1.1rem}
+.faq-item h3{font-size:inherit;font-family:inherit}

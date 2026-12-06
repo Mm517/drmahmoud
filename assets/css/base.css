@@ -1,11 +1,40 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap');
-:root{--ink:#10281f;--forest:#0f3d33;--leaf:#3f8f5b;--teal:#2a7f8f;--lime:#7aa63a;--sage:#d9e9dd;--mist:#f2f7f1;--paper:#fff;--line:#cfe0d3;--warn:#b5532f;--r:14px}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--mist);color:var(--ink);line-height:1.8;font-size:1.02rem}
-h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;color:var(--forest);line-height:1.35}
-h1{font-size:clamp(2.1rem,5vw,3.4rem)} h2{font-size:1.7rem} h3{font-size:1.25rem}
-a{color:var(--forest)} img{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
-.container{width:min(1100px,92%);margin-inline:auto}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:1.05rem;overflow-x:clip;min-height:100vh}
+h1,h2,h3,h4{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;color:var(--ink-strong);line-height:1.4;font-weight:700}
+h1{font-size:clamp(2.3rem,8vw,4.1rem)} h2{font-size:clamp(1.7rem,4.5vw,2.4rem)} h3{font-size:1.25rem}
+p{color:var(--muted)}
+a{color:var(--brand);text-underline-offset:4px}
+img,svg{max-width:100%;display:block}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+.container{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:1rem;top:-4rem;background:var(--brand);color:var(--brand-ink);padding:.6rem 1rem;border-radius:10px;z-index:100;text-decoration:none}
+.skip:focus{top:.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;min-width:44px;padding:.55rem 1.6rem;border-radius:999px;border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.btn:hover{background:var(--brand-hover);border-color:var(--brand-hover);transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--ink-strong);border-color:var(--brand)}
+.btn.ghost:hover{background:var(--accent-soft);box-shadow:none}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-strong);cursor:pointer;transition:background .2s}
+.icon-btn:hover{background:var(--accent-soft)}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .i-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .i-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .i-moon{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) .theme-toggle .i-sun{display:block}
+  :root:not([data-theme]) .theme-toggle .i-moon{display:none}
+}
+img{filter:var(--img-filter)}
+.field{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
+.field input,.field textarea{width:100%;padding:.7rem .9rem;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink)}
+.field textarea{min-height:110px;resize:vertical}
+.msg{padding:.75rem 1rem;border-radius:12px;background:var(--ok-soft);color:var(--ink);font-size:.97rem}
+.msg.err{background:var(--warn-soft);color:var(--warn)}
+.msg:empty{display:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

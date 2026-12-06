@@ -1,0 +1,57 @@
+/* الهيرو: صورة المدرس داخل قوس + حركة علمية هادئة حولها */
+.hero{position:relative;isolation:isolate;padding:1.2rem 0 5rem;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(60% 55% at 50% 6%,var(--glow),transparent 72%),
+    linear-gradient(var(--grid) 1px,transparent 1px) 0 0/44px 44px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/44px 44px;
+  -webkit-mask-image:radial-gradient(85% 75% at 50% 28%,#000 25%,transparent 80%);mask-image:radial-gradient(85% 75% at 50% 28%,#000 25%,transparent 80%)}
+.hero-grid{display:grid;gap:1.2rem;align-items:center;text-align:center}
+.hero-art{order:-1}
+.eyebrow-chip{display:inline-flex;align-items:center;gap:.5rem;padding:.2rem 1rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-size:.92rem;color:var(--ink);margin-bottom:.8rem}
+.eyebrow-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--accent-soft)}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--brand),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tag{font-size:clamp(1.1rem,3.4vw,1.45rem);color:var(--muted);margin:.7rem 0 1.5rem;min-height:2em}
+.tc{visibility:hidden}.tc.on{visibility:visible}
+.tc.cur{animation:caret .8s steps(1) infinite}
+@keyframes caret{0%,100%{box-shadow:-3px 0 0 var(--brand)}50%{box-shadow:-3px 0 0 transparent}}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;transition:opacity .6s ease,transform .6s ease}
+.typing .hero-actions{opacity:0;transform:translateY(8px);pointer-events:none}
+@media (min-width:900px){
+  .hero{padding:2.5rem 0 6.5rem}
+  .hero-grid{grid-template-columns:1.05fr .95fr;text-align:start;gap:2rem}
+  .hero-art{order:0}.hero-actions{justify-content:flex-start}
+}
+.hero-art{position:relative;width:min(88vw,430px);aspect-ratio:1/1.05;margin-inline:auto}
+.arch{position:absolute;z-index:2;inset:2% 11% 2%;padding:5px;border-radius:999px 999px 28px 28px;background:linear-gradient(160deg,#6be3a8,#1f8f6a 40%,#2aa6b8 72%,#9ccf5a);box-shadow:var(--shadow-lg)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:999px 999px 23px 23px;background:#0d2d24}
+.ring{position:absolute;z-index:1;inset:-2% 3% 0;border:2px dashed var(--brand);border-radius:50%;opacity:.35;animation:spin 90s linear infinite}
+.fx{position:absolute;pointer-events:none;z-index:1}
+/* حلزون DNA */
+.dna{inset-inline-start:0;top:16%;height:62%;width:38px;display:flex;flex-direction:column;justify-content:space-between;z-index:3}
+.dna i{display:flex;justify-content:space-between;align-items:center;height:10px;animation:twist 3.4s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.26s)}
+.dna i::before,.dna i::after{content:"";width:9px;height:9px;border-radius:50%;flex:none}
+.dna i::before{background:var(--brand)}.dna i::after{background:var(--sky)}
+.dna i b{flex:1;height:2px;margin-inline:2px;background:var(--line);opacity:.8}
+@keyframes twist{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
+/* خلايا وجزيئات وورقة وفقاعات */
+.cell{border-radius:50%;border:2px solid var(--sky);background:radial-gradient(circle at 35% 30%,var(--accent-soft),transparent 70%);animation:bob 7s ease-in-out infinite alternate}
+.cell::after{content:"";position:absolute;inset:32%;border-radius:50%;background:var(--sky);opacity:.55}
+.cell.c1{width:58px;height:58px;top:0;inset-inline-end:2%}
+.cell.c2{width:38px;height:38px;bottom:12%;inset-inline-start:2%;animation-delay:-3s}
+.cell.c3{width:26px;height:26px;top:38%;inset-inline-end:0;animation-delay:-5s;border-color:var(--lime)}
+.cell.c3::after{background:var(--lime)}
+.mol{width:74px;top:2%;inset-inline-start:3%;color:var(--brand);animation:spin 60s linear infinite}
+.mol svg{width:100%;height:auto;stroke:currentColor;fill:none;stroke-width:2.5}
+.mol circle{fill:var(--surface)}
+.leaf{width:64px;bottom:2%;inset-inline-end:0;z-index:3;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+.leaf svg{width:100%;height:auto}
+.bub{bottom:4%;border-radius:50%;border:2px solid var(--sky);background:radial-gradient(circle at 30% 30%,#ffffff55,transparent 60%);opacity:.6;animation:rise 11s ease-in infinite}
+.bub.b1{width:14px;height:14px;inset-inline-start:7%}
+.bub.b2{width:9px;height:9px;inset-inline-start:15%;animation-duration:14s;animation-delay:-4s}
+.bub.b3{width:16px;height:16px;inset-inline-end:8%;animation-duration:12s;animation-delay:-7s}
+.bub.b4{width:8px;height:8px;inset-inline-end:16%;animation-duration:9s;animation-delay:-2s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{from{transform:translateY(-8px) rotate(-6deg)}to{transform:translateY(10px) rotate(8deg)}}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.6}100%{transform:translateY(-330px);opacity:0}}
+@media (max-width:420px){.dna{width:30px}.mol{width:56px}.cell.c1{width:46px;height:46px}.leaf{width:50px}}

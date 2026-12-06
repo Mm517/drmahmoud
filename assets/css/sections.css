@@ -1,0 +1,57 @@
+/* الهيدر والأقسام العامة والإحصاءات والفوتر */
+.site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+.site-header.scrolled{box-shadow:var(--shadow)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:68px}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink-strong);font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:1.15rem;white-space:nowrap}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--brand)}
+.bar-tools{display:flex;gap:.5rem;align-items:center}
+.menu{display:none;position:absolute;inset-inline:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:.75rem 1.25rem 1.25rem}
+.menu.open{display:block}
+.links{list-style:none;padding:0}
+.links a{display:flex;align-items:center;min-height:48px;padding-inline:.5rem;color:var(--ink);text-decoration:none;font-weight:500;border-bottom:1px dashed var(--line)}
+.links a:hover{color:var(--brand)}
+.menu-actions{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+.menu-actions .btn{flex:1;min-height:46px}
+@media (min-width:940px){
+  .menu{display:flex;position:static;background:none;border:0;box-shadow:none;padding:0;align-items:center;gap:1.5rem;flex:1;justify-content:space-between;margin-inline-start:1.5rem}
+  .links{display:flex;gap:.25rem}
+  .links a{border:0;border-radius:999px;padding-inline:.9rem}
+  .links a:hover{background:var(--accent-soft)}
+  .menu-actions{margin:0}
+  .menu-actions .btn{flex:none;min-height:44px;padding:.35rem 1.2rem}
+  #menu-btn{display:none}
+  .bar{justify-content:flex-start}
+  .bar-tools{margin-inline-start:0;order:3}
+}
+.section{padding:clamp(3rem,8vw,5.5rem) 0}
+.section.alt{background:var(--bg-2)}
+.sec-head{max-width:640px;margin-bottom:2rem}
+.sec-head .eyebrow{display:inline-block;color:var(--brand);font-weight:600;font-size:.95rem;margin-bottom:.25rem}
+.sec-head h2{margin-bottom:.4rem}
+.scrub{font-size:clamp(1.15rem,3.2vw,1.45rem);line-height:1.8;color:var(--ink)}
+.scrub .w{opacity:.25;transition:opacity .4s ease,color .4s ease}
+.scrub .w.on{opacity:1}
+.scrub.done .w{opacity:1;transition:none}
+/* شريط الأرقام */
+.stats{position:relative;z-index:2;margin-top:-2.6rem}
+.stats-box{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:1.2rem .5rem}
+.stat{text-align:center;padding:.4rem .5rem;border-inline-start:1px solid var(--line)}
+.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(1.6rem,6vw,2.7rem);color:var(--brand);line-height:1.3;font-variant-numeric:tabular-nums}
+.stat span{font-size:clamp(.85rem,2.6vw,1rem);color:var(--muted)}
+.stat[hidden]{display:none}
+/* مقدمة عن المدرس */
+.teaser{display:grid;gap:2rem;align-items:center}
+.teaser-photo{width:min(260px,70%);margin-inline:auto;aspect-ratio:.88;padding:5px;border-radius:999px 999px 24px 24px;background:linear-gradient(160deg,#6be3a8,#1f8f6a 45%,#2aa6b8 75%,#9ccf5a);box-shadow:var(--shadow-lg)}
+.teaser-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;border-radius:999px 999px 19px 19px}
+.teaser .btn{margin-top:1.2rem}
+@media (min-width:800px){.teaser{grid-template-columns:.8fr 1.2fr}.teaser-photo{width:100%;max-width:300px}}
+/* الفوتر */
+.footer{background:var(--bg-2);border-top:1px solid var(--line);padding:3rem 0 1.5rem;margin-top:0}
+.foot-grid{display:grid;gap:1.8rem}
+.footer h3{font-size:1.05rem;margin-bottom:.4rem}
+.footer ul{list-style:none;padding:0}
+.footer li a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.footer li a:hover{color:var(--brand);text-decoration:underline}
+.copy{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted);text-align:center}
+@media (min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}

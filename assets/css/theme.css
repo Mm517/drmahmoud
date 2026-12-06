@@ -1,0 +1,42 @@
+/* ألوان الموقع: كل شيء متغيرات. الفاتح هو الأساس، والداكن يُفعَّل بـ data-theme أو بإعداد الجهاز */
+:root{
+  color-scheme:light;
+  --bg:#eef7f1; --bg-2:#e1efe6; --surface:#ffffff; --surface-2:#f5fbf7;
+  --ink:#0c2e23; --ink-strong:#08261c; --muted:#3b5b4d; --line:#c4dccb;
+  --brand:#146c4a; --brand-ink:#ffffff; --brand-hover:#0f5a3d;
+  --sky:#17707f; --lime:#587f1f; --accent-soft:#d5ebdc;
+  --warn:#a3441b; --warn-soft:#f6e3d8; --ok-soft:#d5ebdc;
+  --glow:rgba(52,168,116,.28); --grid:rgba(20,108,74,.09);
+  --shadow:0 16px 36px -22px rgba(10,58,42,.5); --shadow-lg:0 30px 60px -28px rgba(10,58,42,.6);
+  --header-bg:rgba(255,255,255,.82); --img-filter:none; --star:#c98a00; --star-off:#c4dccb;
+  --s-bio:#146c4a; --s-sci:#17707f; --s-plant:#587f1f;
+  /* أسماء قديمة تستعملها صفحات التطبيق */
+  --forest:var(--brand); --leaf:var(--sky); --teal:var(--sky); --sage:var(--accent-soft);
+  --mist:var(--bg); --paper:var(--surface); --r:14px;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b2219; --bg-2:#0f2b20; --surface:#133428; --surface-2:#102d23;
+  --ink:#e6f4ec; --ink-strong:#f3fbf6; --muted:#a8c6b6; --line:#2a5042;
+  --brand:#5ed49b; --brand-ink:#06241a; --brand-hover:#7fe2b2;
+  --sky:#62c6d6; --lime:#aad35e; --accent-soft:#1a4132;
+  --warn:#f2a681; --warn-soft:#3b2518; --ok-soft:#1a4132;
+  --glow:rgba(70,200,140,.2); --grid:rgba(120,220,170,.07);
+  --shadow:0 16px 36px -20px rgba(0,0,0,.65); --shadow-lg:0 30px 60px -26px rgba(0,0,0,.75);
+  --header-bg:rgba(11,34,25,.82); --img-filter:brightness(.93) saturate(.95); --star:#f2c04b; --star-off:#2f5646;
+  --s-bio:#5ed49b; --s-sci:#62c6d6; --s-plant:#aad35e;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#0b2219; --bg-2:#0f2b20; --surface:#133428; --surface-2:#102d23;
+    --ink:#e6f4ec; --ink-strong:#f3fbf6; --muted:#a8c6b6; --line:#2a5042;
+    --brand:#5ed49b; --brand-ink:#06241a; --brand-hover:#7fe2b2;
+    --sky:#62c6d6; --lime:#aad35e; --accent-soft:#1a4132;
+    --warn:#f2a681; --warn-soft:#3b2518; --ok-soft:#1a4132;
+    --glow:rgba(70,200,140,.2); --grid:rgba(120,220,170,.07);
+    --shadow:0 16px 36px -20px rgba(0,0,0,.65); --shadow-lg:0 30px 60px -26px rgba(0,0,0,.75);
+    --header-bg:rgba(11,34,25,.82); --img-filter:brightness(.93) saturate(.95); --star:#f2c04b; --star-off:#2f5646;
+    --s-bio:#5ed49b; --s-sci:#62c6d6; --s-plant:#aad35e;
+  }
+}

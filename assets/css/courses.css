@@ -1,0 +1,23 @@
+/* الكورسات */
+.tabs-row{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1.4rem;scrollbar-width:thin}
+.tab{flex:none;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.3rem 1.2rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:600;transition:background .2s,border-color .2s}
+.tab:hover{border-color:var(--brand)}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.tab svg,.c-subj svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1.2rem}
+.c-card{--subj:var(--s-bio);position:relative;display:flex;flex-direction:column;gap:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.3rem;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+.c-card::before{content:"";position:absolute;inset-inline:1.3rem;top:0;height:4px;border-radius:0 0 6px 6px;background:var(--subj)}
+.c-card:hover{transform:translateY(-3px);border-color:var(--subj)}
+.c-card[data-subject="علوم"]{--subj:var(--s-sci)}
+.c-card[data-subject="نبات"]{--subj:var(--s-plant)}
+.c-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.3rem}
+.c-subj{display:inline-flex;align-items:center;gap:.35rem;color:var(--subj);font-weight:600;font-size:.95rem}
+.c-price{padding:.05rem .85rem;border-radius:999px;font-weight:600;font-size:.9rem;background:var(--warn-soft);color:var(--warn)}
+.c-price.free{background:var(--ok-soft);color:var(--brand)}
+.c-card h3{font-size:1.3rem}
+.c-grade{font-size:.95rem;color:var(--ink);font-weight:500}
+.c-desc{font-size:.97rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.6em}
+.c-card .btn{margin-top:auto;width:100%}
+.skeleton{height:230px;border-radius:20px;background:linear-gradient(100deg,var(--surface) 30%,var(--accent-soft) 50%,var(--surface) 70%) 0 0/200% 100%;border:1px solid var(--line);animation:shimmer 1.8s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.state{padding:2rem 1rem;text-align:center;border:1.5px dashed var(--line);border-radius:18px;background:var(--surface-2);color:var(--muted)}
