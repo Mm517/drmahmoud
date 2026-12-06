@@ -2,7 +2,7 @@
 <link rel="preload" href="/assets/fonts/readex-pro-arabic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/layout.css"><link rel="stylesheet" href="/assets/css/components.css"><link rel="stylesheet" href="/assets/css/app.css"><script src="/assets/js/theme.js"></script></head>
 <body><a class="sr" href="#main">تخطي للمحتوى</a><header id="site-header"></header>
-<main id="main" class="container page"><div class="page-head"><img class="ico" src="/assets/img/icons/payment.webp" alt="" width="76" height="76"><div><h1>محفظتي</h1></div></div><div id="app" aria-busy="true"><section class="card balance"><img class="ico" src="/assets/img/icons/payment.webp" alt="" width="84" height="84"><div><span class="muted">رصيدك الحالي</span><b id="bal" aria-live="polite">—</b></div></section>
+<main id="main" class="container page"><div class="page-head"><img class="ico" src="/assets/img/icons/payment.webp" alt="" width="76" height="76"><div><h1>محفظتي</h1></div></div><div id="app" aria-busy="true"><section class="card balance"><img class="ico" src="/assets/img/icons/payment.webp" alt="" width="84" height="84"><div><span class="muted">رصيدك الحالي</span><b id="bal" aria-live="polite"><span class="sk sk-line h" style="width:9rem;display:inline-block"></span></b></div></section>
 <div class="two" style="margin-top:1.2rem"><section class="card"><h2>شحن الرصيد</h2><form class="stack" id="top">
 <fieldset class="step"><legend><span class="n">1</span> اختار طريقة الدفع</legend><div class="methods" id="m"></div>
 <div class="pay-to" id="payto" aria-live="polite"></div></fieldset>
@@ -10,6 +10,6 @@
 <label>المبلغ (جنيه)<input name="amount" id="amount" type="number" min="1" max="100000" step="1" required dir="ltr" inputmode="numeric" placeholder="مثال: 200"></label></fieldset>
 <fieldset class="step"><legend><span class="n">3</span> ارفع صورة التحويل</legend><label>صورة الإيصال<input type="file" name="file" id="file" accept="image/*" required></label><img id="prev" class="prev" alt="معاينة صورة التحويل" hidden></fieldset>
 <button class="btn lg">ابعت طلب الشحن</button></form><div id="reqs"></div></section>
-<section class="card"><h2>شراء كورس من الرصيد</h2><form class="stack" id="buy"></form></section></div>
-<section class="card" style="margin-top:1.2rem"><h2>سجل العمليات</h2><div id="hist"></div></section></div></main>
+<section class="card"><h2>شراء كورس من الرصيد</h2><form class="stack" id="buy" aria-hidden="true"><span class="sk sk-line w50"></span><span class="sk" style="height:2.6rem"></span><span class="sk sk-btn"></span></form></section></div>
+<section class="card" style="margin-top:1.2rem"><h2>سجل العمليات</h2><div id="hist"><div class="sk-table" aria-hidden="true"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div></div></section></div></main>
 <script type="module" src="/assets/js/wallet.js"></script></body></html>
