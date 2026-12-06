@@ -22,7 +22,8 @@ document.getElementById('logout').onclick = signOut;
 
 // ---- الصورة ----
 const av = document.getElementById('av'), pub = p => sb.storage.from('avatars').getPublicUrl(p).data.publicUrl;
-if (u.profile.avatar_url) av.src = pub(u.profile.avatar_url) + '?v=' + encodeURIComponent(u.profile.avatar_url);
+av.onload = () => av.classList.remove('sk'); av.onerror = () => { av.onerror = null; av.src = '/assets/img/student-avatar.jpg'; };
+av.src = u.profile.avatar_url ? pub(u.profile.avatar_url) + '?v=' + encodeURIComponent(u.profile.avatar_url) : '/assets/img/student-avatar.jpg';
 document.getElementById('avf').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return toast('ارفع صورة JPG أو PNG أو WebP', 'err');

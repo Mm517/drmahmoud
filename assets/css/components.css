@@ -39,3 +39,19 @@ label.check input{width:1.15rem;height:1.15rem;margin-top:.3rem;accent-color:var
 .theme-btn .moon{display:none}
 :root[data-theme=dark] .theme-btn .sun{display:none} :root[data-theme=dark] .theme-btn .moon{display:block}
 .theme-btn.float{position:fixed;top:1rem;inset-inline-start:1rem;z-index:30}
+
+/* ===== سكلتون التحميل ===== */
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,var(--sage) 25%,var(--line) 50%,var(--sage) 75%);background-size:200% 100%;animation:skm 1.3s linear infinite}
+@keyframes skm{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+.sk-line{height:.95rem;width:100%} .sk-line.h{height:1.35rem} .sk-line.w30{width:30%} .sk-line.w50{width:50%} .sk-line.w70{width:70%} .sk-line.w90{width:90%}
+.sk-btn{height:2.2rem;width:8rem;border-radius:999px} .sk-chip{height:1.5rem;width:5rem;border-radius:999px;display:inline-block}
+.sk-img{aspect-ratio:3/2;border-radius:0;width:100%} .sk-video{aspect-ratio:16/9;width:100%;border-radius:var(--r)} .sk-banner{min-height:290px;border-radius:22px;width:100%}
+.sk-avatar{width:120px;height:120px;border-radius:50%}
+.sk-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.sk-body{padding:1rem 1.1rem 1.2rem;display:grid;gap:.6rem}
+.sk-row{display:flex;align-items:center;gap:.9rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem}
+.sk-row .sk-sq{width:48px;height:48px;border-radius:12px;flex:none} .sk-row .sk-col{flex:1;display:grid;gap:.5rem}
+.sk-list{display:grid;gap:.6rem} .sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem}
+.sk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;margin-top:1rem}
+.sk-table{display:grid;gap:.5rem} .sk-table .sk{height:2.4rem;border-radius:10px}

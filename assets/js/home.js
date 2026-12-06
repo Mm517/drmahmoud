@@ -14,7 +14,6 @@ root.innerHTML = CURRICULUM.map(m => {
   if (!c) return `<article class="course soon">${cover}<div class="course-body">${head('قريبًا')}<h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p></div></article>`;
   const owned = !c.price || mine.includes(c.id), ls = lessons.filter(l => l.course_id === c.id);
   const price = !c.price ? 'مجاني' : owned ? 'مشترك' : esc(c.price) + ' جنيه';
-  const body = !u ? '<a class="btn sm" href="/register/">سجّل لتبدأ</a>'
-    : `<details><summary>${ls.length} درس</summary><ul class="lessons">${ls.map(l => `<li><a href="/courses/${esc(c.slug)}/lessons/${l.id}/"><span>${l.is_free || owned ? '' : '🔒 '}${esc(l.title)}</span>${l.is_free && c.price ? '<small>مجاني</small>' : ''}</a></li>`).join('')}</ul></details>`;
-  return `<article class="course" data-subject="${esc(c.subject)}">${cover}<div class="course-body">${head(price, !c.price ? 'ok' : owned ? 'ok' : 'paid')}<h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p>${body}</div></article>`;
+  const body = !u ? '<a class="btn sm go" href="/register/">سجّل لتبدأ</a>' : `<a class="btn sm go" href="/courses/${esc(c.slug)}/">${ls.length} درس · افتح الكورس</a>`;
+  return `<article class="course" data-subject="${esc(c.subject)}">${cover}<div class="course-body">${head(price, !c.price ? 'ok' : owned ? 'ok' : 'paid')}<h3><a class="stretch" href="/courses/${esc(c.slug)}/">${esc(m.title)}</a></h3><p>${esc(m.desc)}</p>${body}</div></article>`;
 }).join('');

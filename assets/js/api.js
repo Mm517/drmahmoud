@@ -25,6 +25,6 @@ export const courseCard = (c, esc, egp) => {
   const chip = !c.db ? '<span class="chip off">قريبًا</span>' : c.owned ? `<span class="chip ok">${c.price ? 'مشترك' : 'مجاني'}</span>` : '<span class="chip paid">غير مشترك</span>';
   const act = !c.db ? '' : c.owned ? `<a class="btn sm" href="/courses/${c.slug}/">افتح الكورس</a>` : `<a class="btn ghost sm" href="/courses/${c.slug}/">التفاصيل</a> <a class="btn sm" href="/pay/?course=${c.slug}">اشترك</a>`;
   return `<article class="c-card"><div class="c-cover"><img src="${c.img}" alt="${esc(c.title)} - ${esc(c.unit)}" loading="lazy" width="768" height="512"></div>
-  <div class="c-body"><div class="c-foot"><span class="chip">${esc(c.unit)}</span>${chip}</div><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
+  <div class="c-body"><div class="c-foot"><span class="chip">${esc(c.unit)}</span>${chip}</div><h3>${c.db ? `<a class="stretch" href="/courses/${c.slug}/">${esc(c.title)}</a>` : esc(c.title)}</h3><p>${esc(c.desc)}</p>
   <div class="c-foot"><span class="price">${!c.db ? '' : c.price ? egp(c.price) : 'مجاني'}${c.oldPrice > c.price ? ` <del class="muted" style="font-weight:400;font-size:.85rem">${egp(c.oldPrice)}</del>` : ''}</span><span class="row">${act}</span></div></div></article>`;
 };
