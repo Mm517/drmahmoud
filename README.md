@@ -18,3 +18,13 @@ HTML + CSS + JS + Supabase (من غير أي build).
 - الحساب بيتخزّن بإيميل داخلي `username@students.example.com` (مش بيتبعتله حاجة).
 - الأدمن: سجّل كطالب عادي ثم شغّل `update profiles set is_admin=true where id=(select id from auth.users where email='USERNAME@students.example.com');`
 - مفيش استرجاع لكلمة المرور بالإيميل. لو طالب نسيها: من Supabase > Authentication > Users > Reset password.
+
+## صفحات الطالب والإدارة (v2)
+- الصفحات: `/courses/` (بانر + تابات: الحصريات/الكورسات/الدروس/الامتحانات) · `/courses/<slug>/` صفحة كل كورس · `/exams/` · `/account/` · `/wallet/` · `/pay/` · `404.html`.
+- الإدارة (للأدمن فقط، غيره بيتحول لـ `/home/`): `/stuff/admin/` · `/stuff/admin/paing-request/` · `/stuff/admin/student-managment/` · والصفحة القديمة `/stuff/coursesandlessons-managment/` زي ما هي.
+- الدروس: كل كورس ليه فولدر `courses/<slug>/lessons/`. أي درس بتضيفه من صفحة الإدارة بيشتغل **فورًا** من غير ملف (الـ rewrite في `vercel.json` بيفتح `/lesson/`). ولو نزّلت ملف الدرس وحطيته في الفولدر هيشتغل برضه.
+- طرق الدفع وأرقامها: `PAYMENT_METHODS` في `assets/js/config.js` (الأرقام الحالية placeholder، غيّرها).
+- الامتحانات: الرابط بيتخزّن في `exam_links` (بيتقري بس للمشترك). نتائج الطلاب في `exam_results` (الأدمن بس هو اللي يكتب).
+- الأيقونات: `assets/img/icons/*.webp` (مقصوصة من مكتبتي الأيقونات ثلاثية الأبعاد).
+- قاعدة البيانات: `supabase/schema.sql` آخره Migration v2 متطابقة مع قاعدة البيانات الحية، ومبتلمسش أي جدول `kt_*`.
+- Vercel: `vercel.json` فيه `trailingSlash` و rewrite الدروس وهيدرز، وملف `404.html` بيتخدم تلقائيًا بكود 404.
