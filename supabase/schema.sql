@@ -193,3 +193,30 @@ begin
   if not exists(select 1 from profiles where id=p_user) then raise exception 'user_not_found'; end if;
   update auth.users set banned_until = case when p_ban then now() + interval '100 years' else null end where id=p_user;
 end $$;
+-- Migration v3: أسئلة الطلاب للأدمن
+create table if not exists public.questions(
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users on delete cascade,
+  course_id bigint references public.courses on delete set null,
+  body text not null check (length(trim(body)) between 3 and 1500),
+  answer text check (answer is null or length(answer) <= 3000),
+  answered_at timestamptz,
+  created_at timestamptz not null default now());
+alter table public.questions enable row level security;
+drop policy if exists "own questions read" on public.questions; create policy "own questions read" on public.questions for select using (user_id=auth.uid() or is_admin());
+drop policy if exists "ask question" on public.questions; create policy "ask question" on public.questions for insert with check (user_id=auth.uid() and answer is null);
+drop policy if exists "admin answer" on public.questions; create policy "admin answer" on public.questions for update using (is_admin()) with check (is_admin());
+drop policy if exists "admin delete question" on public.questions; create policy "admin delete question" on public.questions for delete using (is_admin());
+-- Migration v4: صورة البروفايل
+alter table public.profiles add column if not exists avatar_url text;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('avatars','avatars',true,2097152,array['image/jpeg','image/png','image/webp']) on conflict (id) do nothing;
+drop policy if exists "upload own avatar" on storage.objects; create policy "upload own avatar" on storage.objects for insert to authenticated with check (bucket_id='avatars' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "update own avatar" on storage.objects; create policy "update own avatar" on storage.objects for update to authenticated using (bucket_id='avatars' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "delete own avatar" on storage.objects; create policy "delete own avatar" on storage.objects for delete to authenticated using (bucket_id='avatars' and (storage.foldername(name))[1]=auth.uid()::text);
+create or replace function public.set_avatar(p_path text) returns void language plpgsql security definer set search_path=public as $$
+begin
+  if auth.uid() is null then raise exception 'not_authenticated'; end if;
+  if p_path is not null and p_path !~ ('^' || auth.uid()::text || '/[A-Za-z0-9_.-]+$') then raise exception 'forbidden'; end if;
+  update profiles set avatar_url = p_path where id = auth.uid();
+end $$;
+revoke all on function public.set_avatar(text) from public; grant execute on function public.set_avatar(text) to authenticated;
