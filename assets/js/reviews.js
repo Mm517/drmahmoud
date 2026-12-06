@@ -1,38 +1,26 @@
-// تقييمات الطلاب: عرض المعتمد فقط + نموذج للمسجّل (يظهر بعد موافقة المدرس)
-import { esc, STAR } from './util.js';
-const rtf = new Intl.RelativeTimeFormat('ar', { numeric: 'auto' });
-function ago(d) {
-  const s = (new Date(d) - Date.now()) / 1000;
-  for (const [k, v] of [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]])
-    if (Math.abs(s) >= v) return rtf.format(Math.round(s / v), k);
-  return 'الآن';
-}
-const stars = n => `<span class="stars" role="img" aria-label="${n.toLocaleString('ar-EG')} من ٥">${[1, 2, 3, 4, 5].map(i => i <= n ? STAR.replace('<svg', '<svg class="on"') : STAR).join('')}</span>`;
-const card = r => `<article class="rev-card"><div class="rev-head"><span class="avatar" aria-hidden="true">${esc([...r.name][0])}</span>
-  <div><div class="rev-name">${esc(r.name)}</div><time class="rev-time" datetime="${esc(r.created_at)}">${ago(r.created_at)}</time></div></div>
-  ${stars(r.rating)}<p class="rev-text">${esc(r.comment)}</p></article>`;
-const link = '<a href="/login/">سجّل دخولك</a> أو <a href="/register/">أنشئ حسابًا</a>';
-export async function initReviews(sb, u) {
-  const track = document.getElementById('rev-track'), box = document.getElementById('rev-form-box');
-  if (!sb) { track.innerHTML = '<p class="state">تعذّر تحميل التقييمات الآن.</p>'; return; }
-  const { data } = await sb.from('reviews').select('id,name,rating,comment,created_at').eq('approved', true).order('created_at', { ascending: false }).limit(9);
-  track.innerHTML = data?.length ? data.map(card).join('') : '<p class="state">لا توجد تقييمات بعد. كن أول من يشاركنا رأيه.</p>';
-  track.classList.toggle('empty', !data?.length);
-  if (!u || u.is_anonymous) { box.innerHTML = `<p class="state">${link} لتضيف تقييمك.</p>`; return; }
-  box.innerHTML = `<form class="rev-form" novalidate><h3>أضف تقييمك</h3>
-    <fieldset class="star-input"><legend>تقييمك</legend>${[1, 2, 3, 4, 5].map(i => `<input class="sr-only" type="radio" name="rating" id="r${i}" value="${i}"><label for="r${i}"><span class="sr-only">${i} من ٥</span>${STAR}</label>`).join('')}</fieldset>
-    <label class="field">تعليقك<textarea name="comment" maxlength="500" required placeholder="اكتب رأيك في الشرح بجملة أو جملتين"></textarea></label>
-    <button class="btn" type="submit">إرسال التقييم</button><p class="msg" role="status"></p></form>`;
-  const f = box.firstElementChild, msg = f.querySelector('.msg'), labels = [...f.querySelectorAll('label[for^=r]')];
-  const say = (t, e) => { msg.className = 'msg' + (e ? ' err' : ''); msg.textContent = t; };
-  f.addEventListener('change', () => { const v = +f.rating.value; labels.forEach((l, i) => l.classList.toggle('on', i < v)); });
-  f.onsubmit = async e => {
-    e.preventDefault(); const rating = +f.rating.value, comment = f.comment.value.trim();
-    if (!rating) return say('اختر عدد النجوم أولًا.', true);
-    if (comment.length < 5) return say('اكتب تعليقًا لا يقل عن خمسة أحرف.', true);
-    const name = u.user_metadata?.full_name || u.email.split('@')[0];
-    const { error } = await sb.from('reviews').insert({ user_id: u.id, name, rating, comment });
-    if (!error) { f.reset(); labels.forEach(l => l.classList.remove('on')); return say('شكرًا لك. سيظهر تقييمك بعد موافقة المدرس.'); }
-    say(error.code === '23505' ? 'لقد أرسلت تقييمًا من قبل، وهو قيد المراجعة أو منشور.' : 'تعذّر إرسال التقييم الآن. حاول لاحقًا.', true);
+// آراء الطلاب: كروت متكدّسة بتتقلب (فليب) بين واحد والتاني — أسهم + نقط + سحب + تلقائي
+const deck = document.getElementById('deck');
+if (deck) {
+  const cards = [...deck.querySelectorAll('.review')], dots = [...deck.querySelectorAll('.deck-dot')], n = cards.length;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; let i = 0, timer, hold = false;
+  const paint = () => {
+    cards.forEach((c, k) => {
+      const d = (k - i + n) % n; c.dataset.pos = d === 0 ? '0' : d === 1 ? '1' : d === 2 ? '2' : d === n - 1 ? 'out' : 'far';
+      c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true'); c.inert = d !== 0;
+    });
+    dots.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   };
+  const go = k => { i = (k + n) % n; paint(); };
+  const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (!hold) go(i + 1); }, 6500); };
+  deck.querySelector('.deck-prev').onclick = () => { go(i - 1); auto(); };
+  deck.querySelector('.deck-next').onclick = () => { go(i + 1); auto(); };
+  dots.forEach((b, k) => b.onclick = () => { go(k); auto(); });
+  deck.addEventListener('mouseenter', () => hold = true); deck.addEventListener('mouseleave', () => hold = false);
+  deck.addEventListener('focusin', () => hold = true); deck.addEventListener('focusout', () => hold = false);
+  deck.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { go(i + 1); auto(); } if (e.key === 'ArrowRight') { go(i - 1); auto(); } });
+  let x0 = null; const st = deck.querySelector('.deck-stage');
+  st.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  st.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); auto(); } });
+  st.addEventListener('pointercancel', () => x0 = null);
+  paint(); auto();
 }

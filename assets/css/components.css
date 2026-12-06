@@ -33,11 +33,17 @@ th,td{padding:.5rem .7rem;border-bottom:1px solid var(--line);text-align:start} 
 label.check{display:flex;align-items:flex-start;gap:.6rem;font-weight:500;line-height:1.6;cursor:pointer}
 label.check input{width:1.15rem;height:1.15rem;margin-top:.3rem;accent-color:var(--forest);flex:none}
 
-.theme-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--forest);display:grid;place-items:center;cursor:pointer;padding:0}
-.theme-btn:hover{background:var(--sage)}
-.theme-btn svg{width:19px;height:19px}
-.theme-btn .moon{display:none}
-:root[data-theme=dark] .theme-btn .sun{display:none} :root[data-theme=dark] .theme-btn .moon{display:block}
+/* زرار الدارك/لايت: سويتش (شمس فوق خلفية برتقالي <-> قمر فوق خلفية خضرا غامقة) */
+.theme-btn{position:relative;width:62px;height:32px;border-radius:999px;border:0;padding:0;cursor:pointer;direction:ltr;flex:none;overflow:hidden;background:#ffc88f;box-shadow:inset 0 0 0 1.5px rgba(120,70,10,.12);transition:background .3s,box-shadow .3s;-webkit-tap-highlight-color:transparent}
+.theme-btn .tb-knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.28);transition:transform .35s cubic-bezier(.4,1.5,.5,1)}
+.theme-btn svg{grid-area:1/1;width:16px;height:16px;transition:opacity .2s,transform .35s}
+.theme-btn .sun{color:#f08a12}
+.theme-btn .moon{color:#14382a;opacity:0;transform:rotate(-50deg) scale(.5)}
+.theme-btn:hover{box-shadow:inset 0 0 0 1.5px rgba(120,70,10,.3)}
+:root[data-theme=dark] .theme-btn{background:#0e2a1e;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);background-image:radial-gradient(circle at 11px 9px,#fff 1px,transparent 1.6px),radial-gradient(circle at 19px 21px,#cfe8d8 1px,transparent 1.5px),radial-gradient(circle at 25px 11px,#fff 1.2px,transparent 1.8px),radial-gradient(circle at 8px 23px,#cfe8d8 .8px,transparent 1.3px)}
+:root[data-theme=dark] .theme-btn .tb-knob{transform:translateX(30px)}
+:root[data-theme=dark] .theme-btn .sun{opacity:0;transform:rotate(60deg) scale(.5)}
+:root[data-theme=dark] .theme-btn .moon{opacity:1;transform:none}
 .theme-btn.float{position:fixed;top:1rem;inset-inline-start:1rem;z-index:30}
 
 /* ===== سكلتون التحميل ===== */
