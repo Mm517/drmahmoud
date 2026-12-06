@@ -10,5 +10,5 @@ export async function needUser() {
 export async function needAdmin() {
   const u = await needUser(); if (!u.profile.is_admin) { location.replace('/home/'); await never(); } return u;
 }
-const ADMIN = [['/stuff/admin/', 'لوحة الإدارة'], ['/stuff/admin/paing-request/', 'طلبات الدفع'], ['/stuff/admin/student-managment/', 'إدارة الطلاب'], ['/stuff/coursesandlessons-managment/', 'الكورسات والدروس']];
+const ADMIN = [['/stuff/admin/', 'لوحة الإدارة'], ['/stuff/admin/paing-request/', 'طلبات الدفع'], ['/stuff/admin/student-managment/', 'إدارة الطلاب'], ['/stuff/admin/questions/', 'أسئلة الطلاب'], ['/stuff/coursesandlessons-managment/', 'الكورسات والدروس']];
 export const adminBar = () => `<nav class="adminbar" aria-label="أقسام الإدارة">${ADMIN.map(([h, t]) => `<a class="btn ghost sm" href="${h}"${location.pathname === h ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;

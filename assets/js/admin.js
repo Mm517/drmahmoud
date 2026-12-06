@@ -1,6 +1,8 @@
 import { requireUser, isAdmin } from './auth.js';
+import { adminBar } from './guard.js';
 import { mountHeader } from './ui.js';
 const u = await requireUser(); await mountHeader();
+document.getElementById('bar').innerHTML = adminBar();
 const view = document.getElementById('view');
 if (!await isAdmin(u)) { view.innerHTML = '<p class="msg err">الصفحة دي للإدارة بس.</p>'; throw new Error('forbidden'); }
 const tabs = { courses: ['الكورسات', './admin-courses.js'], lessons: ['الدروس', './admin-lessons.js'], codes: ['الأكواد', './admin-codes.js'], requests: ['طلبات التحويل', './admin-requests.js'] };

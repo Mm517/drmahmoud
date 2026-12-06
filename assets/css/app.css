@@ -3,7 +3,7 @@
 .site-nav{border-top:1px solid var(--line)}
 .site-nav .container{display:flex;gap:.3rem;overflow-x:auto;padding:.35rem 0;scrollbar-width:none}
 .site-nav a{display:flex;align-items:center;gap:.4rem;white-space:nowrap;padding:.2rem .8rem .2rem .9rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--forest)}
-.site-nav a img{width:28px;height:28px;object-fit:contain}
+.site-nav a img{width:36px;height:36px;object-fit:contain;flex:none}
 .site-nav a:hover{background:var(--sage)}
 .site-nav a[aria-current=page]{background:var(--brand);color:#fff}
 .page{padding:1.6rem 0 3rem}
@@ -25,6 +25,7 @@
 .tab:hover{color:var(--forest)}
 .tab[aria-selected=true]{color:var(--forest);border-bottom-color:var(--leaf)}
 [role=tabpanel][hidden]{display:none}
+.site-nav .container{justify-content:flex-start}
 /* البانر */
 .banner{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .b-slide{display:none;grid-template-columns:1.05fr 1fr;min-height:290px}
@@ -109,3 +110,24 @@ td .btn+.btn{margin-inline-start:.3rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .stat b{font-size:1.55rem}
 @media(max-width:480px){.brand{font-size:.88rem;gap:.4rem;white-space:nowrap}.brand img{width:34px;height:34px}.nav-links{gap:.3rem}.nav-links .btn.sm{padding:.2rem .6rem;font-size:.8rem}.theme-btn{width:34px;height:34px}.nav{gap:.4rem}.page-head .ico{width:56px;height:56px}}
+/* الأسئلة */
+.qa{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;display:grid;gap:.6rem}
+.qa .meta{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.qa .q{white-space:pre-wrap}
+.qa .a{background:var(--sage);border-radius:12px;padding:.7rem .9rem;white-space:pre-wrap}
+.qa textarea{width:100%}
+/* البروفايل */
+.prof-head{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+.av-wrap{display:grid;justify-items:center;gap:.6rem}
+.av{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--leaf);background:var(--sage)}
+.av-btn{cursor:pointer}
+.prof-head .grow{flex:1;min-width:240px}
+/* شحن الرصيد */
+.step{border:0;padding:0;display:grid;gap:.7rem;margin:0}
+.step legend{font-weight:700;display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;padding:0}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:inline-grid;place-items:center;font-size:.85rem}
+.pay-to{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--sage);border-radius:12px;padding:.6rem .8rem}
+.pay-to code{font-weight:700;font-size:1.05rem;overflow-wrap:anywhere}
+.presets{display:flex;gap:.4rem;flex-wrap:wrap}
+.prev{max-width:100%;max-height:260px;object-fit:contain;border:1px solid var(--line);border-radius:12px}
+.arena{white-space:nowrap}
