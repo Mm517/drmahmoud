@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="منصة د. محمود فتحي لطلاب الصف الثالث الإعدادي: الكهربية والكيمياء والتكاثر والجيولوجيا بشرح مبسط.">
 <link rel="preload" href="/assets/fonts/readex-pro-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/layout.css"><link rel="stylesheet" href="/assets/css/components.css"><link rel="stylesheet" href="/assets/css/home.css">
-<title>د. محمود فتحي | العلوم ببساطة للصف الثالث الإعدادي</title></head>
+<script src="/assets/js/theme.js"></script><title>د. محمود فتحي | العلوم ببساطة للصف الثالث الإعدادي</title></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></symbol></svg>
 <header id="site-header"></header>
@@ -22,20 +22,21 @@
  <div class="courses-grid" id="courses"></div>
 </div></section>
 
-<section class="section"><div class="features" id="features" aria-roledescription="carousel" aria-label="مميزات المنصة"><div class="container">
- <div class="features-top">
-  <div class="sec-head"><span class="eyebrow">ليه المنصة؟</span><h2>مميزات بتسهّل عليك المذاكرة</h2><p>تنقّل بين الكروت لتشوف كل ميزة.</p></div>
-  <div class="f-controls"><button class="f-btn" id="f-prev" type="button" aria-label="الميزة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="f-count" id="f-count" aria-live="polite">01 / 06</span><button class="f-btn" id="f-next" type="button" aria-label="الميزة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<section class="section"><div class="features" id="features"><div class="container f-layout">
+ <aside class="f-side">
+  <div class="sec-head"><span class="eyebrow">ليه المنصة؟</span><h2>مميزات بتسهّل عليك المذاكرة</h2><p>اسحب لتحت أو اختار رقم الميزة.</p></div>
+  <nav class="f-nav" id="f-nav" aria-label="تنقل بين المميزات"><button type="button" class="fn-btn" data-i="0" aria-label="الميزة 1">01</button><button type="button" class="fn-btn" data-i="1" aria-label="الميزة 2">02</button><button type="button" class="fn-btn" data-i="2" aria-label="الميزة 3">03</button><button type="button" class="fn-btn" data-i="3" aria-label="الميزة 4">04</button><button type="button" class="fn-btn" data-i="4" aria-label="الميزة 5">05</button><button type="button" class="fn-btn" data-i="5" aria-label="الميزة 6">06</button></nav>
+  <div class="f-bar" aria-hidden="true"><i id="f-bar"></i></div>
+  <p class="f-count" id="f-count" aria-live="polite">01 / 06</p>
+ </aside>
+ <div class="f-list" id="f-list">
+<article class="f-card" id="feat-0" aria-label="1 من 6"><div class="f-num" aria-hidden="true">01</div><h3>شرح مبسط للوحدات الأربع</h3><p>الكهربية والكيمياء والتكاثر والجيولوجيا، كل وحدة في كورس مستقل ومرتب من الأول للآخر.</p></article>
+<article class="f-card" id="feat-1" aria-label="2 من 6"><div class="f-num" aria-hidden="true">02</div><h3>فيديو لكل درس</h3><p>شاهد الشرح في أي وقت وكرره براحتك لحد ما الفكرة تثبت.</p></article>
+<article class="f-card" id="feat-2" aria-label="3 من 6"><div class="f-num" aria-hidden="true">03</div><h3>ملخص مكتوب تحت الفيديو</h3><p>نقاط مركّزة تراجع بيها بسرعة قبل الامتحان من غير ما تعيد الفيديو كله.</p></article>
+<article class="f-card" id="feat-3" aria-label="4 من 6"><div class="f-num" aria-hidden="true">04</div><h3>دروس مجانية تجرّب بيها</h3><p>في دروس مفتوحة في الكورسات تشوف بيها طريقة الشرح قبل ما تشترك.</p></article>
+<article class="f-card" id="feat-4" aria-label="5 من 6"><div class="f-num" aria-hidden="true">05</div><h3>تسجيل بسيط من غير إيميل</h3><p>اختار اسم مستخدم وكلمة مرور وادخل علطول، من غير رسائل ولا أكواد.</p></article>
+<article class="f-card" id="feat-5" aria-label="6 من 6"><div class="f-num" aria-hidden="true">06</div><h3>اشتراك بكود أو تحويل</h3><p>فعّل الكورس بكود، أو حوّل المبلغ وارفع صورة التحويل وهيتراجع ويتفعل.</p></article>
  </div>
- <div class="f-track" id="f-track" tabindex="0">
-   <article class="f-card" aria-label="1 من 6"><div class="f-num" aria-hidden="true">01</div><h3>شرح مبسط للوحدات الأربع</h3><p>الكهربية والكيمياء والتكاثر والجيولوجيا، كل وحدة في كورس مستقل ومرتب من الأول للآخر.</p></article>
-   <article class="f-card" aria-label="2 من 6"><div class="f-num" aria-hidden="true">02</div><h3>فيديو لكل درس</h3><p>شاهد الشرح في أي وقت وكرره براحتك لحد ما الفكرة تثبت.</p></article>
-   <article class="f-card" aria-label="3 من 6"><div class="f-num" aria-hidden="true">03</div><h3>ملخص مكتوب تحت الفيديو</h3><p>نقاط مركّزة تراجع بيها بسرعة قبل الامتحان من غير ما تعيد الفيديو كله.</p></article>
-   <article class="f-card" aria-label="4 من 6"><div class="f-num" aria-hidden="true">04</div><h3>دروس مجانية تجرّب بيها</h3><p>في دروس مفتوحة في الكورسات تشوف بيها طريقة الشرح قبل ما تشترك.</p></article>
-   <article class="f-card" aria-label="5 من 6"><div class="f-num" aria-hidden="true">05</div><h3>دخول بالإيميل من غير باسورد</h3><p>اكتب إيميلك وهيوصلك رابط دخول، فمفيش باسورد تنساه.</p></article>
-   <article class="f-card" aria-label="6 من 6"><div class="f-num" aria-hidden="true">06</div><h3>اشتراك بكود أو تحويل</h3><p>فعّل الكورس بكود، أو حوّل المبلغ وارفع صورة التحويل وهيتراجع ويتفعل.</p></article>
- </div>
- <div class="f-dots" id="f-dots"></div>
 </div></div></section>
 
 <section class="section"><div class="container">
@@ -57,7 +58,7 @@
 </div></section>
 
 <section class="section"><div class="container"><div class="cta">
- <h2>جاهز تبدأ؟</h2><p>اعمل حسابك بإيميلك واختار الكورس اللي محتاجه. التسجيل لطلاب الصف الثالث الإعدادي فقط.</p>
+ <h2>جاهز تبدأ؟</h2><p>اعمل حسابك باسم مستخدم وكلمة مرور واختار الكورس اللي محتاجه. التسجيل لطلاب الصف الثالث الإعدادي فقط.</p>
  <a class="btn" id="cta-btn" href="/register/">سجّل الآن</a>
 </div></div></section>
 

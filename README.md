@@ -12,3 +12,9 @@ HTML + CSS + JS + Supabase (من غير أي build).
   `electricity-prep3` / `chemistry-prep3` / `reproduction-prep3` / `geology-prep3`.
 - لو قاعدتك شغالة بالفعل: شغّل `alter table profiles add column grade text;` ثم أعد إنشاء دالة `handle_new_user` من `schema.sql`، وأضف الكورسات الأربعة (آخر الملف) واحذف كورس "تانية إعدادي" من صفحة الإدارة.
 - الخط: Readex Pro (مستضاف في `assets/fonts`).
+
+## الدخول بدون إيميل
+- التسجيل: اسم + اسم مستخدم (إنجليزي) + كلمة مرور، والحساب بيتفعّل فورًا عن طريق الدالة `register_student` في `supabase/schema.sql` (من غير أي رسالة).
+- الحساب بيتخزّن بإيميل داخلي `username@students.example.com` (مش بيتبعتله حاجة).
+- الأدمن: سجّل كطالب عادي ثم شغّل `update profiles set is_admin=true where id=(select id from auth.users where email='USERNAME@students.example.com');`
+- مفيش استرجاع لكلمة المرور بالإيميل. لو طالب نسيها: من Supabase > Authentication > Users > Reset password.

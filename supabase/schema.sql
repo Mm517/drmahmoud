@@ -53,3 +53,21 @@ insert into courses(slug,title,subject,grade,description,price) values
 ('chemistry-prep3','الكيمياء','علوم','تالتة إعدادي','الوحدة الأولى',200),
 ('reproduction-prep3','التكاثر','أحياء','تالتة إعدادي','الوحدة الثالثة',200),
 ('geology-prep3','الجيولوجيا','علوم','تالتة إعدادي','الوحدة الرابعة',200);
+
+-- تسجيل طالب بدون إيميل (بيتفعّل فورًا)
+create or replace function public.register_student(p_username text, p_name text, p_password text)
+returns void language plpgsql security definer set search_path = public, extensions as $$
+declare u text := lower(trim(p_username)); em text; uid uuid := gen_random_uuid();
+begin
+  if u !~ '^[a-z0-9_]{3,20}$' then raise exception 'invalid_username'; end if;
+  if length(coalesce(p_password,'')) < 6 or length(p_password) > 72 then raise exception 'invalid_password'; end if;
+  if length(trim(coalesce(p_name,''))) < 2 or length(p_name) > 80 then raise exception 'invalid_name'; end if;
+  em := u || '@students.example.com';
+  if exists (select 1 from auth.users where email = em) then raise exception 'username_taken'; end if;
+  insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change, email_change_token_current)
+  values ('00000000-0000-0000-0000-000000000000', uid, 'authenticated', 'authenticated', em, crypt(p_password, gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}'::jsonb, jsonb_build_object('full_name', trim(p_name), 'grade', 'prep3', 'username', u), now(), now(), '', '', '', '', '');
+  insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+  values (gen_random_uuid(), uid, uid::text, jsonb_build_object('sub', uid::text, 'email', em, 'email_verified', true, 'phone_verified', false), 'email', now(), now(), now());
+end $$;
+revoke all on function public.register_student(text,text,text) from public;
+grant execute on function public.register_student(text,text,text) to anon, authenticated;

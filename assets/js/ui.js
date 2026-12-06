@@ -6,7 +6,7 @@ export async function mountHeader() {
   const u = await user(); const admin = u && await isAdmin(u);
   document.getElementById('site-header').innerHTML = `<div class="container nav">
     <a class="brand" href="/home/"><img src="/assets/img/teacher-profile.jpg" alt="">${esc(TEACHER.name)}</a>
-    <nav class="nav-links">${admin ? '<a class="btn ghost sm" href="/stuff/coursesandlessons-managment/">الإدارة</a>' : ''}
+    <nav class="nav-links">${window.themeButton ? window.themeButton() : ''}${admin ? '<a class="btn ghost sm" href="/stuff/coursesandlessons-managment/">الإدارة</a>' : ''}
     ${u ? '<button class="btn sm" id="out">خروج</button>' : '<a class="btn ghost sm" href="/login/">دخول</a><a class="btn sm" href="/register/">حساب جديد</a>'}</nav></div>`;
   document.getElementById('out')?.addEventListener('click', signOut);
 }
